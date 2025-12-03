@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адміністрування меню</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        form { margin: 0; }
+        button { cursor: pointer; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+{% include '_admin_navigation.html' %}
+
+<h2>Перевірка меню</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Опис</th>
+        <th>Ціна</th>
+        <th>Активний</th>
+        <th>Дія</th>
+    </tr>
+    {% for pos in all_positions %}
+    <tr>
+        <td>{{ pos.id }}</td>
+        <td>{{ pos.name }}</td>
+        <td>{{ pos.description }}</td>
+        <td>{{ pos.price }} грн</td>
+        <td>{{ "Так" if pos.active else "Ні" }}</td>
+        <td>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <input type="hidden" name="pos_id" value="{{ pos.id }}">
+
+                <button type="submit" name="change_status">Змінити статус</button>
+                <button type="submit" name="delete_position" onclick="return confirm('Видалити цю страву?');">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<nav style="
+    background-color: #f8f9fa;
+    padding: 15px 30px;
+    border-bottom: 2px solid #dee2e6;
+    font-family: Arial, sans-serif;
+">
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+        <!-- Ліва частина меню -->
+        <div style="display: flex; gap: 25px; align-items: center;">
+            <span style="font-weight: bold; font-size: 1.2em; color: #343a40;">Адмін-панель:</span>
+
+            <a href="{{ url_for('menu_check') }}" style="
+                text-decoration: none;
+                color: #007bff;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: background 0.3s;
+            " onmouseover="this.style.backgroundColor='#e2e6ea'" onmouseout="this.style.backgroundColor='transparent'">
+                Меню
+            </a>
+
+            <a href="{{ url_for('add_position') }}" style="
+                text-decoration: none;
+                color: #007bff;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: background 0.3s;
+            " onmouseover="this.style.backgroundColor='#e2e6ea'" onmouseout="this.style.backgroundColor='transparent'">
+                Додати страву
+            </a>
+
+            <a href="{{ url_for('reservations_check') }}" style="
+                text-decoration: none;
+                color: #007bff;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: background 0.3s;
+            " onmouseover="this.style.backgroundColor='#e2e6ea'" onmouseout="this.style.backgroundColor='transparent'">
+                Бронювання
+            </a>
+
+            <a href="{{ url_for('all_users') }}" style="
+                text-decoration: none;
+                color: #007bff;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: background 0.3s;
+            " onmouseover="this.style.backgroundColor='#e2e6ea'" onmouseout="this.style.backgroundColor='transparent'">
+                Користувачі
+            </a>
+        </div>
+
+        <!-- Права частина меню -->
+        <div>
+            <a href="{{ url_for('home') }}" style="
+                text-decoration: none;
+                color: #fff;
+                background-color: #dc3545;
+                font-weight: bold;
+                padding: 8px 15px;
+                border-radius: 5px;
+                transition: background 0.3s;
+            " onmouseover="this.style.backgroundColor='#c82333'" onmouseout="this.style.backgroundColor='#dc3545'">
+                Вихід
+            </a>
+        </div>
+    </div>
+</nav>

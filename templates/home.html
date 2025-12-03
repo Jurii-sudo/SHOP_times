@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Головна | Поза часом{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Ласкаво просимо до ресторану поза часом</h1>
+    <p>
+       Час — це нескінченний шлях, який веде нас до смаку кожного моменту
+        Поза часом – місце, де смак і атмосфера зупиняють плин часу.
+        Насолоджуйтесь стравами тут і зараз, забуваючи про все навколо.
+    </p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('menu') }}" class="btn-primary">Переглянути меню</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('reserved') }}" class="btn-outline">Забронювати стіл</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn-outline">Створити акаунт</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

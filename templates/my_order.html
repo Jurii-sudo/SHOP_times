@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Замовлення №{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap;">
+        <h2 style="margin-bottom: 0;">Замовлення №{{ order.id }}</h2>
+        <span style="color: var(--text-light);">{{ order.order_time.strftime('%d.%m.%Y %H:%M') }}</span>
+    </div>
+
+    <div style="overflow-x: auto; margin-bottom: 2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Страва</th>
+                    <th style="text-align: right;">Кількість</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for name, quantity in order.order_list.items() %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td style="text-align: right;">{{ quantity }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td style="font-weight: 800; font-size: 1.1rem; padding-top: 1.5rem; padding-bottom: 1.5rem;">Загальна сума:</td>
+                    <td style="font-weight: 800; font-size: 1.1rem; text-align: right; color: var(--accent);">{{ total_price }} грн</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="buttons-row">
+        <a href="{{ url_for('my_orders') }}" class="btn-outline">← Назад до списку</a>
+
+        <form method="post" action="/cancel_order/{{ order.id }}" onsubmit="return confirm('Ви впевнені, що хочете скасувати це замовлення?');">
+            <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
+            <button type="submit" class="btn-primary" style="background-color: #e74c3c;">Скасувати замовлення</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

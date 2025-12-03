@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Меню | Online Restaurant{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-bottom:2rem;">Наше меню</h2>
+<div class="grid-menu">
+    {% for position in all_positions %}
+    <article class="card">
+        <div class="card-img-container">
+            <img src="/static/menu/{{ position.file_name }}" alt="{{ position.name }}" class="card-img">
+        </div>
+        <div class="card-body">
+            <h3 class="card-title">{{ position.name }}</h3>
+            <p class="card-text">{{ position.ingredients|truncate(60) }}</p>
+            <div class="card-price">{{ position.price }} грн</div>
+            <!-- всередині for position -->
+<form action="{{ url_for('position', name=position.name) }}" method="post" style="text-align:center; margin-top:1rem;">
+    <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
+    <input type="hidden" name="num" value="1">
+    <input type="hidden" name="name" value="{{ position.name }}">
+    <button type="submit" class="btn-primary btn-card">Замовити</button>
+</form>
+
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

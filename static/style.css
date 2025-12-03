@@ -1,0 +1,484 @@
+/* =======================
+   Основні стилі сторінки
+======================= */
+body {
+    background-color: #0d0d1a;
+    color: #eee;
+    font-family: 'Manrope', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* =======================
+   Навігація
+======================= */
+.site-header {
+    background-color: #1a1a2e;
+    padding: 1rem 0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Головне меню */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* більше простору між пунктами меню */
+    flex-wrap: wrap; /* перенос елементів при нестачі місця */
+}
+
+/* Посилання меню */
+.main-nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: #9d4edd;
+}
+
+/* Адмін-дропдаун */
+.admin-dropdown {
+    position: relative;
+}
+
+.admin-dropdown .admin-trigger {
+    cursor: pointer;
+    color: #ccc;
+    font-weight: 500;
+}
+
+.admin-dropdown .dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1e1e2f;
+    min-width: 180px;
+    padding: 0.5rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    display: none;
+    z-index: 100;
+}
+
+.admin-dropdown .dropdown-content a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.admin-dropdown .dropdown-content a:hover {
+    background-color: #9d4edd;
+    color: white;
+}
+
+.admin-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Кнопки користувача (Admin / Вийти) */
+.user-actions {
+    margin-left: auto; /* відсуває вправо */
+    display: flex;
+    align-items: center;
+    gap: 0.8rem; /* простір між ніком і кнопкою */
+    flex-wrap: wrap; /* перенос на маленьких екранах */
+}
+
+.user-actions .username {
+    font-weight: 600;
+    color: #ccc;
+}
+
+/* =======================
+   Герой-секція
+======================= */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: #1e1e2f;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    margin-bottom: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Кнопки у герой-секції */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background-color: #9d4edd;
+    color: white;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #7b2cbf;
+}
+
+.btn-outline {
+    border: 2px solid #9d4edd;
+    color: #9d4edd;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #9d4edd;
+    color: white;
+}
+
+/* =======================
+   Секція фіч
+======================= */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+}
+
+.card {
+    background-color: #1e1e2f;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.card h3 {
+    color: #9d4edd;
+    margin-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* =======================
+   Футер
+======================= */
+.site-footer {
+    background-color: #1a1a2e;
+    color: #ccc;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Флеш-повідомлення */
+.flash-messages {
+    max-width: 900px;
+    margin: 1rem auto;
+}
+
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.alert-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.alert-success {
+    background-color: #28a745;
+    color: white;
+}
+
+
+
+/*_________________________________________________________________
+/*-----------------------------------------------------------------
+/*_________________________________________________________________
+
+
+/* Сітка меню */
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Карточка страви */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* Картинка */
+.card-img-container {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img {
+    transform: scale(1.05);
+}
+
+/* Текстова частина */
+.card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.card-text {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    flex-grow: 1;
+}
+
+.card-price {
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+}
+
+/* Кнопка */
+.btn-card {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 0;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-primary.btn-card {
+    background-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-primary.btn-card:hover {
+    background-color: #7b2cbf;
+    box-shadow: 0 6px 20px rgba(123, 44, 191, 0.6);
+}
+
+
+
+
+
+
+
+
+
+.hero-section {
+    padding: 5rem 1rem;
+    background: radial-gradient(circle at 50% 20%, #2e2a44, #0f0e18 70%);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(128, 0, 255, 0.2);
+    text-align: center;
+    max-width: 1100px;
+    margin: 3rem auto;
+}
+
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin: 1rem 0 2.5rem;
+}
+
+
+.btn-primary {
+    background: linear-gradient(90deg, #8a2be2, #b159ff);
+    box-shadow: 0 0 15px rgba(177, 89, 255, 0.6);
+}
+
+.btn-outline {
+    border: 2px solid #b159ff;
+    color: #b159ff;
+}
+
+.btn-outline:hover {
+    background: rgba(177, 89, 255, 0.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===========================
+   Контейнер сторінки "Мої замовлення"
+=========================== */
+.orders-container {
+    background-color: rgba(255, 255, 255, 0.05); /* прозорий шар */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* слабка рамка */
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 1000px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+}
+
+/* Заголовки */
+.orders-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+/* Таблиці кошика */
+.orders-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.orders-container th,
+.orders-container td {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.75rem;
+    text-align: left;
+    color: #eee;
+}
+
+.orders-container th {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Кнопки */
+.orders-container .btn-outline {
+    padding: 0.5rem 1rem;
+    border: 2px solid #b159ff;
+    color: #b159ff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.orders-container .btn-outline:hover {
+    background-color: rgba(177,89,255,0.1);
+    color: #fff;
+}
+
+.orders-container .btn-primary {
+    padding: 0.5rem 1rem;
+    background-color: #b159ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.orders-container .btn-primary:hover {
+    background-color: #8a2be2;
+}
+
+/* Історія замовлень - картки */
+.orders-container .order-card {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.orders-container .order-card h4 {
+    margin: 0 0 0.5rem 0;
+    color: #fff;
+}
+
+.orders-container .order-card p {
+    color: #ccc;
+    margin: 0;
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація | Online Restaurant{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2 style="text-align: center; border: none;">Створити акаунт</h2>
+    <form action="/register" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="form-group">
+            <label>Нікнейм</label>
+            <input type="text" name="nickname" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+        
+        <button type="submit" class="btn-primary" style="width: 100%;">Зареєструватися</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 1rem;">
+        <span style="color: var(--text-light);">Вже маєте акаунт?</span>
+        <a href="{{ url_for('login') }}" style="color: var(--accent); text-decoration: none; font-weight: 600;">Увійти</a>
+    </div>
+</div>
+{% endblock %}

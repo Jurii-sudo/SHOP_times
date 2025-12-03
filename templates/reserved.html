@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Бронювання | Online Restaurant{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 600px;">
+    <h2>Бронювання столика</h2>
+
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem;">Тип столика</label>
+            <select name="table_type" required>
+                <option value="1-2">1-2 людини</option>
+                <option value="3-4">3-4 людини</option>
+                <option value="4+">Більше 4-х людей</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem;">Дата та час</label>
+            <input type="datetime-local" name="time" required>
+        </div>
+
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem;">Широта (latitude)</label>
+            <input type="text" name="latitude" placeholder="Наприклад: 50.4501" required>
+        </div>
+
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem;">Довгота (longitude)</label>
+            <input type="text" name="longitude" placeholder="Наприклад: 30.5234" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Підтвердити бронювання</button>
+    </form>
+
+    {% if message %}
+        <div class="alert alert-warning" style="margin-top: 1.5rem;">
+            {{ message }}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

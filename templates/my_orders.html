@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Мої замовлення | Online Restaurant{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <h2>Мій кошик</h2>
+
+    {% if current_items %}
+    <div style="overflow-x: auto; margin-bottom: 2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Страва</th>
+                    <th style="text-align: right;">Ціна</th>
+                    <th style="text-align: right;">Кількість</th>
+                    <th style="text-align: right;">Сума</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in current_items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td style="text-align: right;">{{ item.price }} грн</td>
+                    <td style="text-align: right;">{{ item.quantity }}</td>
+                    <td style="text-align: right;">{{ item.total }} грн</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="buttons-row">
+        <a href="{{ url_for('menu') }}" class="btn-outline">← Продовжити покупки</a>
+        <a href="{{ url_for('create_order') }}" class="btn-primary">Оформити замовлення</a>
+    </div>
+    {% else %}
+    <p style="text-align: center; color: var(--text-light); margin-bottom:2rem;">Ваш кошик порожній.</p>
+    {% endif %}
+
+    <h2>Історія замовлень</h2>
+
+    {% if past_orders %}
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for order in past_orders|reverse %}
+        <div class="order-card">
+            <div>
+                <h4>Замовлення №{{ order.id }}</h4>
+                <p>{{ order.order_time.strftime('%d.%m.%Y %H:%M') }}</p>
+            </div>
+            <a href="{{ url_for('my_order', id=order.id) }}" class="btn-outline">Деталі</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align: center; color: var(--text-light);">У вас ще немає збережених замовлень.</p>
+    {% endif %}
+</div>
+{% endblock %}

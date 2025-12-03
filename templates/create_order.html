@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Кошик | Online Restaurant{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h2>Оформлення замовлення</h2>
+    
+    {% if basket %}
+        <div class="card" style="padding: 0; margin-bottom: 2rem; overflow: hidden;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Назва страви</th>
+                        <th style="width: 150px; text-align: center;">Кількість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for position, quantity in basket.items() %}
+                        <tr>
+                            <td style="font-weight: 600;">{{ position }}</td>
+                            <td style="text-align: center;">
+                                <span style="background: var(--bg-body); padding: 0.4rem 1rem; border-radius: 8px;">
+                                    {{ quantity }} шт.
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div style="padding: 1.5rem; background: #f8f9fa; text-align: right;">
+                <form method="post" style="display: inline-block;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="btn-primary" style="padding: 0.8rem 2.5rem; font-size: 1.1rem;">
+                        Підтвердити замовлення
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 4rem 0;">
+            <h3 style="color: var(--text-light);">Ваш кошик порожній</h3>
+            <br>
+            <a href="{{ url_for('menu') }}" class="btn-primary">Перейти до меню</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
